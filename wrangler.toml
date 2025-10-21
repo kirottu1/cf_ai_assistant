@@ -1,0 +1,32 @@
+name = "cfai-personal-assistant"
+main = "src/index.ts"
+compatibility_date = "2025-10-01"
+compatibility_flags = ["nodejs_compat"]
+account_id = "7e119541be8c938eea7357ae581348fc"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cfai_db"
+database_id = "10ffa79c-00cc-4c73-8d63-f540fd7e3e0a"
+
+[[vectorize]]
+binding = "RAG_INDEX"
+index_name = "cfai_rag_index"
+# optional: make Vectorize work during local dev by hitting your remote index
+# remote = true   # uncomment if you want to use the real index in wrangler dev
+
+[[durable_objects.bindings]]
+name = "PersonalAssistant"
+class_name = "PersonalAssistant"
+
+[[migrations]]
+tag = "v2"
+# Register your Durable Object class (SQLite-backed DO, recommended)
+new_sqlite_classes = ["PersonalAssistant"]
+
+[vars]
+OAUTH_REDIRECT_PATH = "/oauth/callback"
+OAUTH_PROVIDER_SCOPES_GOOGLE = "openid email profile https://www.googleapis.com/auth/calendar"

@@ -1,0 +1,24 @@
+{
+  "name": "cf_ai_personal_assistant",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "pages:dev": "wrangler pages dev ./pages",
+    "pages:deploy": "wrangler pages deploy ./pages",
+    "seed:rag": "node scripts/seed-vectorize.mjs",
+    "workflows:deploy": "wrangler workflows deploy"
+  },
+  "dependencies": {
+    "agents": "^0.2.0",
+    "hono": "^4.5.7",
+    "jose": "^5.9.3",
+    "oauth4webapi": "^3.8.2",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "wrangler": "^3.78.3"
+  }
+}
